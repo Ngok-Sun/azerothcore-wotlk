@@ -53,12 +53,15 @@ jobs:
         run: |
           set -e
           shopt -s nullglob
+          count=0
           for p in .github/patches/*.patch; do
             name=$(basename "$p" .patch)
             echo "== applying $p -> modules/$name"
             (cd "modules/$name" && git apply -p1 "$GITHUB_WORKSPACE/$p")
+            count=$((count+1))
           done
-          echo "patches applied"
+          echo "patches applied: $count"
+          [ "$count" -gt 0 ] || { echo "ERROR: no patch files found under .github/patches"; exit 1; }
 
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2.13

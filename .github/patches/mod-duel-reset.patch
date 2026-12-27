@@ -1,0 +1,22 @@
+diff --git a/src/DuelReset.cpp b/src/DuelReset.cpp
+index ebde2b4..3a397f4 100644
+--- a/src/DuelReset.cpp
++++ b/src/DuelReset.cpp
+@@ -39,7 +39,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
+ 
+     player->GetSpellHistory()->ResetCooldowns([&](SpellHistory::CooldownStorageType::iterator itr) -> bool
+     {
+-        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first.SpellId);
++        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first);
+         if (!spellInfo || itr->second.OnHold || itr->second.CooldownEnd <= now)
+             return false;
+ 
+@@ -62,7 +62,7 @@ std::vector<uint32> DuelReset::ResetSpellCooldowns(Player* player,
+             && (onStartDuel ? (categoryCooldown - remainingCooldown) > m_cooldownAge * IN_MILLISECONDS : true)
+             )
+         {
+-            resetSpellIds.push_back(itr->first.SpellId);
++            resetSpellIds.push_back(itr->first);
+             return true;
+         }
+ 

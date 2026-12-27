@@ -1,0 +1,26 @@
+diff --git a/src/Rotation.cpp b/src/Rotation.cpp
+index 3a6fdb4..9329351 100644
+--- a/src/Rotation.cpp
++++ b/src/Rotation.cpp
+@@ -5,6 +5,8 @@
+ 
+ #include "Rotation.h"
+ 
++#include "SpellHistory.h"
++
+ #include "Cell.h"
+ #include "CellImpl.h"
+ #include "Chat.h"
+@@ -46,10 +48,10 @@ static bool ReadyToCast(Player* p, SpellInfo const* info)
+     if (!info)
+         return false;
+ 
+-    if (p->HasSpellCooldown(info->Id))
++    if (p->GetSpellHistory()->HasCooldown(info->Id))
+         return false;
+ 
+-    if (p->GetGlobalCooldownMgr().HasGlobalCooldown(info))
++    if (p->GetSpellHistory()->HasGlobalCooldown(info))
+         return false;
+ 
+     // Posture/forme requise non satisfaite (ex. Pourfendre en Posture
