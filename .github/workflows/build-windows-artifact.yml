@@ -117,6 +117,18 @@ jobs:
           export CTOOLS_BUILD=none
           ./acore.sh compiler build
 
+      # acore.sh's comp_compile() only runs `cmake --install` when $OSTYPE matches
+      # msys*; on the GitHub runner Git-Bash reports cygwin, so install is skipped
+      # and env/dist gets no binaries. Run it explicitly.
+      - name: Install
+        shell: bash
+        run: |
+          set -e
+          cd var/build/obj
+          cmake --install . --config Release
+          cd "$GITHUB_WORKSPACE"
+          ls -la env/dist | head -30
+
       - name: Package artifacts
         shell: bash
         run: |
@@ -125,6 +137,8 @@ jobs:
           cp -r env/dist/. artifact/
           mkdir -p artifact/sql/playerbots
           cp -r modules/mod-playerbots/data/sql/playerbots/. artifact/sql/playerbots/ 2>/dev/null || true
+          test -f artifact/worldserver.exe || { echo "ERROR: worldserver.exe missing from artifact"; exit 1; }
+          test -f artifact/authserver.exe || { echo "ERROR: authserver.exe missing from artifact"; exit 1; }
           echo "--- artifact top level ---"
           ls -la artifact
           echo "--- sizes ---"
