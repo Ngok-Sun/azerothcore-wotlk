@@ -1,5 +1,5 @@
 diff --git a/src/LuaEngine/methods/PlayerMethods.h b/src/LuaEngine/methods/PlayerMethods.h
-index 3079387..9f57cf6 100644
+index 3079387..d61b8a4 100644
 --- a/src/LuaEngine/methods/PlayerMethods.h
 +++ b/src/LuaEngine/methods/PlayerMethods.h
 @@ -2270,7 +2270,7 @@ namespace LuaPlayer
@@ -11,3 +11,12 @@ index 3079387..9f57cf6 100644
  
          WorldPacket data(SMSG_SUMMON_REQUEST, 8 + 4 + 4);
          data << summoner->GET_GUID();
+@@ -3423,7 +3423,7 @@ namespace LuaPlayer
+ 
+         player->GetSpellHistory()->ResetCooldowns([category](SpellHistory::CooldownStorageType::iterator itr) -> bool
+         {
+-            SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first.SpellId);
++            SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first);
+             return itr->second.CategoryId == category || (spellInfo && spellInfo->GetCategory() == category);
+         }, update);
+         return 0;
