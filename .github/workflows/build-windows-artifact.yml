@@ -48,6 +48,18 @@ jobs:
           echo "modules count: $(ls modules | wc -l)"
           ls modules
 
+      - name: Apply module patches
+        shell: bash
+        run: |
+          set -e
+          shopt -s nullglob
+          for p in .github/patches/*.patch; do
+            name=$(basename "$p" .patch)
+            echo "== applying $p -> modules/$name"
+            (cd "modules/$name" && git apply -p1 "$GITHUB_WORKSPACE/$p")
+          done
+          echo "patches applied"
+
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2.13
 
