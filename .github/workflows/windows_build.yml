@@ -1,9 +1,7 @@
 name: windows-build
+# Fork note: disabled auto-triggers, this fork uses build-windows-artifact.yml
 on:
-  push:
-    branches: [ "Playerbot", "test-staging" ]
-  pull_request:
-    branches: [ "Playerbot", "test-staging" ]
+  workflow_dispatch:
 
 concurrency:
   # One concurrency group per workflow + ref.
