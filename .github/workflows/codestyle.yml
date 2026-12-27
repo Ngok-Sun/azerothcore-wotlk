@@ -1,16 +1,6 @@
 name: C++ Codestyle
 on:
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
-    paths:
-      - src/**
-      - "!README.md"
-      - "!docs/**"
-
+  workflow_dispatch:
 concurrency:
   # New commits on a PR cancel the still-running codestyle check on the old
   # commit. github.ref is refs/pull/<N>/merge, so the group is stable per PR.

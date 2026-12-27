@@ -2,7 +2,6 @@ name: windows-build
 # Fork note: disabled auto-triggers, this fork uses build-windows-artifact.yml
 on:
   workflow_dispatch:
-
 concurrency:
   # One concurrency group per workflow + ref.
   #

@@ -1,12 +1,6 @@
 name: cleanup-pr-caches
 on:
-  # pull_request_target, not pull_request: for a PR from a fork the GITHUB_TOKEN
-  # of a pull_request run is read-only, so the delete would 403. This workflow
-  # never checks out or runs PR code, so the elevated token is not exposed to it.
-  pull_request_target:
-    types:
-      - closed
-
+  workflow_dispatch:
 permissions:
   actions: write
 

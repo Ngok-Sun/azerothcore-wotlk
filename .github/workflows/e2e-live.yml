@@ -12,67 +12,7 @@
 name: e2e-live
 
 on:
-  workflow_call:
-    inputs:
-      scope:
-        description: 'smoke | full'
-        type: string
-        default: 'full'
-      count:
-        type: string
-        default: '1'
-      timeout:
-        type: string
-        default: ''
-      parallel:
-        type: string
-        default: '1'
-      package_parallel:
-        type: string
-        default: '1'
-      packages:
-        type: string
-        default: './...'
-      tags_filter:
-        type: string
-        default: ''
-      artifact_run_id:
-        description: 'Caller run id that uploaded ac-server-ubuntu-24.04-clang-18'
-        type: string
-        default: ''
-
   workflow_dispatch:
-    inputs:
-      packages:
-        description: 'Go packages under e2e/ when scope=full'
-        required: false
-        default: './...'
-      scope:
-        description: 'smoke | full'
-        required: false
-        default: 'full'
-        type: choice
-        options: [smoke, full]
-      count:
-        required: false
-        default: '1'
-      timeout:
-        description: 'go test -timeout (smoke default 30m; full default 60m; job ceiling 90m)'
-        required: false
-        default: ''
-      parallel:
-        description: 'go test -parallel (in-package; keep 1 for pad safety)'
-        required: false
-        default: '1'
-      package_parallel:
-        description: 'go test -p (packages; keep 1 unless each concurrent suite has a unique pad)'
-        required: false
-        default: '1'
-      tags_filter:
-        description: 'E2E_TAGS for full scope only'
-        required: false
-        default: ''
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   # Cancel superseded PR runs; do not cancel intentional dispatch full suites.

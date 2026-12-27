@@ -1,8 +1,6 @@
 name: "Issue Labeler"
 on:
-  issues:
-    types: [opened]
-
+  workflow_dispatch:
 jobs:
   issue_labeler:
     if: github.repository == 'azerothcore/azerothcore-wotlk' && !github.event.pull_request.draft

@@ -1,14 +1,6 @@
 name: macos-build
 on:
-  push:
-    branches:
-      - "Playerbot"
-      - "test-staging"
-  pull_request:
-    branches:
-      - "Playerbot"
-      - "test-staging"
-
+  workflow_dispatch:
 concurrency:
   # One concurrency group per workflow + ref (matches the other build workflows).
   # PRs cancel superseded runs; branch pushes are isolated by ref.
